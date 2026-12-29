@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taiwan 2027 with Cassie</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8FC',
+            paper: '#FFFFFF',
+            ink: '#242B3D',
+            muted: '#647087',
+            sage: '#5B9BD5',
+            'sage-soft': '#E6F1FC',
+            lavender: '#9B9EE2',
+            'lavender-soft': '#EFEFFD',
+            terracotta: '#E06D94',
+            'terracotta-soft': '#FCE7F0',
+            borderwarm: '#E2E4F0',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Seamless baby-blue gingham/plaid checkered pattern with cute rounded pastel pink 5-point stars */
+    body {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='%23F9A8CB' stroke='%23FBB6D4' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M36 18 L40.2 28.5 L51.5 29.4 L42.9 36.8 L45.6 47.9 L36 41.9 L26.4 47.9 L29.1 36.8 L20.5 29.4 L31.8 28.5 Z' transform='rotate(-8 36 33)'/%3E%3Cpath d='M162 56 L165.8 65.5 L176 66.3 L168.2 73 L170.7 83 L162 77.6 L153.3 83 L155.8 73 L148 66.3 L158.2 65.5 Z' transform='rotate(10 162 70)'/%3E%3Cpath d='M92 128 L95.6 137 L105.3 137.8 L97.9 144.2 L100.2 153.7 L92 148.6 L83.8 153.7 L86.1 144.2 L78.7 137.8 L88.4 137 Z' transform='rotate(-5 92 141)'/%3E%3Cpath d='M206 168 L210 178 L220.7 178.9 L212.6 185.9 L215.1 196.4 L206 190.7 L196.9 196.4 L199.4 185.9 L191.3 178.9 L202 178 Z' transform='rotate(7 206 182)'/%3E%3Cpath d='M48 198 L51.4 206.4 L60.5 207.2 L53.6 213.2 L55.8 222.1 L48 217.3 L40.2 222.1 L42.4 213.2 L35.5 207.2 L44.6 206.4 Z' transform='rotate(12 48 210)'/%3E%3C/g%3E%3C/svg%3E"),
+        repeating-linear-gradient(
+          90deg,
+          rgba(194, 220, 242, 0.58) 0px,
+          rgba(194, 220, 242, 0.58) 28px,
+          transparent 28px,
+          transparent 56px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(220, 236, 249, 0.62) 0px,
+          rgba(220, 236, 249, 0.62) 28px,
+          transparent 28px,
+          transparent 56px
+        );
+      background-size: 100% 100%, 240px 240px, 56px 56px, 56px 56px;
+      background-repeat: no-repeat, repeat, repeat, repeat;
+      background-attachment: fixed;
+      color: #242B3D;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
+    }
+    body.custom-bg {
+      background-size: cover !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
+    }
+
+    /* Slide transitions */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.992);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Soft custom scrollbar inside slides */
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(91, 155, 213, 0.4);
+      border-radius: 999px;
+    }
+    .slide::-webkit-scrollbar-thumb:hover {
+      background: rgba(224, 109, 148, 0.65);
+    }
+
+    /* Subtle washi tape accent: alternating pink-to-blue, baby blue, and pastel pink */
+    .washi-tape {
+      position: relative;
+    }
+    .washi-tape::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 72px;
+      height: 20px;
+      background: linear-gradient(90deg, rgba(244, 167, 185, 0.65), rgba(147, 197, 253, 0.65));
+      border-left: 2px dotted rgba(255, 255, 255, 0.78);
+      border-right: 2px dotted rgba(255, 255, 255, 0.78);
+      box-shadow: 0 2px 5px rgba(36, 43, 61, 0.08);
+      z-index: 2;
+      border-radius: 2px;
+    }
+    .washi-sage::before {
+      background: rgba(147, 197, 253, 0.65);
+      transform: translateX(-50%) rotate(2.1deg);
+    }
+    .washi-terra::before {
+      background: rgba(244, 167, 185, 0.68);
+      transform: translateX(-50%) rotate(-1.6deg);
+    }
+
+    /* Delicate card lift */
+    .journal-card {
+      box-shadow: 0 8px 24px -14px rgba(36, 43, 61, 0.12), 0 1px 2px rgba(36, 43, 61, 0.04);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .journal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -14px rgba(91, 155, 213, 0.2), 0 2px 6px rgba(224, 109, 148, 0.08);
+    }
+
+    /* Elevated Polaroid frame styling */
+    .polaroid {
+      background: #FFFFFF;
+      padding: 12px 12px 22px 12px;
+      border-radius: 8px;
+      box-shadow: 0 12px 28px -10px rgba(36, 43, 61, 0.16), 0 0 0 1px rgba(226, 228, 240, 0.95);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.015) !important;
+      box-shadow: 0 20px 36px -12px rgba(91, 155, 213, 0.24), 0 0 0 1px rgba(224, 109, 148, 0.4);
+      z-index: 20;
+    }
+
+    /* Custom checkbox styling */
+    .journal-check {
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      border: 1.8px solid #5B9BD5;
+      border-radius: 6px;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .journal-check:active {
+      transform: scale(0.92);
+    }
+    .journal-check::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 1em 1em #FFFFFF;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    .journal-check:checked {
+      background: linear-gradient(135deg, #E06D94, #5B9BD5);
+      border-color: #5B9BD5;
+    }
+    .journal-check:checked::before {
+      transform: scale(1);
+    }
+    .journal-check:checked ~ .checklist-label,
+    .journal-check:checked + span {
+      text-decoration: line-through;
+      color: #8E98AD;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Edit Mode highlights */
+    body.edit-mode [data-edit-id],
+    body.edit-mode .checklist-label {
+      outline: 1.5px dashed rgba(224, 109, 148, 0.65);
+      outline-offset: 3px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.72);
+      cursor: text;
+      transition: outline-color 0.15s ease, background-color 0.15s ease;
+    }
+    body.edit-mode [data-edit-id]:focus,
+    body.edit-mode .checklist-label:focus {
+      outline: 2px solid #5B9BD5;
+      background-color: #FFFFFF;
+    }
+
+    /* Show add/remove checklist controls prominently in Edit Mode */
+    .edit-only-control {
+      display: none;
+    }
+    body.edit-mode .edit-only-control {
+      display: flex;
+    }
+    .edit-only-btn {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    body.edit-mode .edit-only-btn {
+      opacity: 0.85;
+      pointer-events: auto;
+    }
+    body.edit-mode .checklist-row:hover .edit-only-btn {
+      opacity: 1;
+    }
+
+    /* Cover corner flourishes (pink top-left, blue bottom-right) */
+    .corner-frame {
+      position: relative;
+    }
+    .corner-frame::before,
+    .corner-frame::after {
+      content: '';
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      pointer-events: none;
+    }
+    .corner-frame::before {
+      top: 0;
+      left: 0;
+      border-top: 2px solid rgba(224, 109, 148, 0.55);
+      border-left: 2px solid rgba(224, 109, 148, 0.55);
+      border-top-left-radius: 12px;
+    }
+    .corner-frame::after {
+      bottom: 0;
+      right: 0;
+      border-bottom: 2px solid rgba(91, 155, 213, 0.55);
+      border-right: 2px solid rgba(91, 155, 213, 0.55);
+      border-bottom-right-radius: 12px;
+    }
+
+    /* Photo edit badge visibility */
+    .photo-badge {
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .photo-editable:hover .photo-badge,
+    .photo-badge,
+    body.edit-mode .photo-badge {
+      opacity: 1;
+    }
+    .photo-editable { touch-action: manipulation; -webkit-tap-highlight-color: rgba(224,109,148,.18); }
+    .journal-check { width: 24px; height: 24px; min-width: 24px; }
+    .checklist-row label { min-height: 42px; align-items: center; }
+    button, input, select, label { touch-action: manipulation; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Main full-screen slide deck wrapper -->
+  <div id="deck-root" class="relative w-full h-[100dvh] overflow-hidden">
+
+    <!-- Subtle top progress bar -->
+    <div class="fixed top-0 left-0 right-0 z-40 h-1 bg-borderwarm/50 pointer-events-none">
+      <div id="top-progress" class="h-full bg-gradient-to-r from-sage to-terracotta transition-all duration-300" style="width: 12.5%;"></div>
+    </div>
+
+    <!-- Floating Edit Mode Controls (Top-Right) -->
+    <div class="no-tap-nav fixed top-4 right-4 z-40 flex items-center gap-1.5 sm:gap-2">
+      <button id="btn-edit-mode" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-paper/95 backdrop-blur-md border border-borderwarm text-[11px] sm:text-xs font-semibold text-ink shadow-sm hover:border-terracotta hover:text-terracotta transition">
+        <span id="edit-dot" class="w-2 h-2 rounded-full bg-borderwarm"></span>
+        <span id="edit-label">Edit Mode: OFF</span>
+      </button>
+      <label title="Upload custom background photo" class="px-3 py-2 rounded-full bg-paper/95 backdrop-blur-md border border-borderwarm text-[11px] sm:text-xs font-semibold text-ink shadow-sm hover:border-terracotta hover:text-terracotta transition cursor-pointer">
+        BG
+        <input id="input-custom-bg" type="file" accept="image/*" class="hidden">
+      </label>
+      <button id="btn-export-json" type="button" title="Download JSON backup of all your edits" class="px-3 py-2 rounded-full bg-paper/95 backdrop-blur-md border border-borderwarm text-[11px] sm:text-xs font-semibold text-ink shadow-sm hover:border-sage hover:text-sage transition">
+        Export
+      </button>
+      <label title="Import JSON backup" class="px-3 py-2 rounded-full bg-paper/95 backdrop-blur-md border border-borderwarm text-[11px] sm:text-xs font-semibold text-ink shadow-sm hover:border-sage hover:text-sage transition cursor-pointer">
+        Import
+        <input id="input-import-json" type="file" accept="application/json,.json" class="hidden">
+      </label>
+      <button id="btn-reset-text" type="button" title="Restore original default text" class="hidden px-3 py-2 rounded-full bg-terracotta-soft border border-terracotta/40 text-[11px] sm:text-xs font-semibold text-terracotta shadow-sm hover:bg-terracotta hover:text-cream transition">
+        Reset
+      </button>
+    </div>
+
+    <!-- ======================================================
+         SLIDE 1: COVER (Slightly Larger, Balanced Pink & Blue)
+         ====================================================== -->
+    <section id="slide-0" class="slide active flex flex-col items-center justify-center px-6 text-center cursor-pointer">
+      <div class="corner-frame max-w-2xl w-full mx-auto px-8 py-14 sm:px-16 sm:py-20 flex flex-col items-center gap-6 bg-paper/75 backdrop-blur-[4px] rounded-3xl border border-borderwarm/80 shadow-[0_24px_60px_-22px_rgba(91,155,213,0.22)]">
+        <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-paper border border-borderwarm text-xs uppercase tracking-[0.24em] text-muted shadow-sm" data-edit-id="cover_tag">
+          Taipei • Jiufen • Shifen
+        </span>
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink leading-tight mt-1" data-edit-id="cover_title">
+          Taiwan 2027
+        </h1>
+        <p class="font-hand text-3xl sm:text-4xl md:text-5xl text-terracotta -mt-2" data-edit-id="cover_sub">
+          with Cassie
+        </p>
+        <div class="w-24 h-[2px] bg-gradient-to-r from-terracotta via-lavender to-sage rounded-full my-1"></div>
+        <button type="button" onclick="goToSlide(1)" class="no-tap-nav mt-2 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-terracotta to-sage text-cream text-sm sm:text-base font-medium shadow-md hover:opacity-95 hover:scale-[1.02] transition-all duration-200">
+          Tap anywhere or Next <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SLIDE 2: IPON CHALLENGE & BUDGET CHECKLIST
+         ====================================================== -->
+    <section id="slide-1" class="slide px-4 sm:px-8 pt-16 sm:pt-12 pb-28">
+      <div class="max-w-5xl mx-auto">
+        <header class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold" data-edit-id="s2_eyebrow">• Ipon Tracker</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink" data-edit-id="s2_title">Ipon Challenge &amp; Budget</h2>
+          </div>
+          <p class="font-hand text-2xl sm:text-3xl text-sage" data-edit-id="s2_hand">Taiwan 2027</p>
+        </header>
+
+        <!-- Editable Savings Tracker Card -->
+        <div class="no-tap-nav journal-card bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 mb-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1.5">Target Budget / Person (PHP)</label>
+              <input id="ipon-target" type="number" min="1000" step="500" class="w-full rounded-xl border border-borderwarm bg-cream px-3.5 py-2.5 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-sage">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1.5">Saved So Far (PHP)</label>
+              <input id="ipon-saved" type="number" min="0" step="100" class="w-full rounded-xl border border-borderwarm bg-cream px-3.5 py-2.5 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-sage">
+            </div>
+            <div class="flex flex-col justify-center bg-sage-soft/75 rounded-xl px-4 py-2.5 border border-sage/35">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Remaining to Save</span>
+              <span id="ipon-remaining" class="text-xl font-bold text-ink">₱25,000</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-medium text-muted mb-1.5">
+            <span>Progress</span>
+            <span id="ipon-percent" class="font-semibold text-ink">0%</span>
+          </div>
+          <div class="w-full h-3 bg-cream rounded-full overflow-hidden border border-borderwarm">
+            <div id="ipon-bar" class="h-full bg-gradient-to-r from-sage to-terracotta rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Two columns: Budget Breakdown + Monthly/Weekly Ipon Checklist -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="no-tap-nav journal-card bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6">
+            <h3 class="font-serif text-xl font-semibold mb-1" data-edit-id="s2_b_title">Budget Breakdown (Est. ₱25k)</h3>
+            <p class="text-xs text-muted mb-4" data-edit-id="s2_b_sub">Tick off each fund as you set it aside. Add or remove items anytime.</p>
+            <div id="budget-items" class="space-y-2.5"></div>
+          </div>
+
+          <div class="no-tap-nav journal-card bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6">
+            <h3 class="font-serif text-xl font-semibold mb-1" data-edit-id="s2_m_title">Ipon Milestone Checklist</h3>
+            <p class="text-xs text-muted mb-4" data-edit-id="s2_m_sub">Monthly / weekly savings habit for 2026–2027.</p>
+            <div id="ipon-milestones" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Dedicated Marinduque -> NAIA Straight Van Transit Box -->
+        <div id="transit-box" class="no-tap-nav journal-card mt-6 bg-paper border border-terracotta/40 rounded-2xl p-5 sm:p-6 washi-tape washi-terra">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-terracotta-soft text-terracotta text-[10px] font-semibold uppercase tracking-wider mb-1">Transit Plan</span>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink" data-edit-id="s2_t_title">Marinduque to NAIA (Straight Van)</h3>
+              <p class="text-xs text-muted" data-edit-id="s2_t_sub">Route: Straight Van from Marinduque directly to NAIA Terminal</p>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-borderwarm text-xs font-semibold text-ink cursor-pointer self-start sm:self-center">
+              <input id="transit-roundtrip" type="checkbox" class="journal-check">
+              <span>Going + Return</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+            <div>
+              <label class="block text-[11px] font-semibold text-muted mb-1">Going Fare (PHP)</label>
+              <input id="transit-going" type="number" min="0" step="100" class="w-full rounded-xl border border-borderwarm bg-cream px-3 py-2 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-sage">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-muted mb-1">Return Fare (PHP)</label>
+              <input id="transit-return" type="number" min="0" step="100" class="w-full rounded-xl border border-borderwarm bg-cream px-3 py-2 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-sage opacity-50" disabled>
+            </div>
+            <div class="flex flex-col justify-center bg-terracotta-soft/65 rounded-xl px-4 py-2 border border-terracotta/30">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">Total Van Fare</span>
+              <span id="transit-total" class="text-lg font-bold text-ink">₱2,500</span>
+            </div>
+          </div>
+
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-2.5" data-edit-id="s2_t_list_title">Van Transit Checklist</h4>
+          <div id="list-transit" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SLIDE 3: LUGGAGE PREP CHECKLIST
+         ====================================================== -->
+    <section id="slide-2" class="slide px-4 sm:px-8 pt-16 sm:pt-12 pb-28">
+      <div class="max-w-5xl mx-auto">
+        <header class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold" data-edit-id="s3_eyebrow">03 • Packing</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink" data-edit-id="s3_title">Luggage Prep Checklist</h2>
+          </div>
+          <p class="font-hand text-2xl text-lavender" data-edit-id="s3_hand">👜</p>
+        </header>
+
+        <!-- Mobile Tabs -->
+        <div class="no-tap-nav flex md:hidden gap-2 mb-4 overflow-x-auto pb-1">
+          <button type="button" data-lug-tab="hand" class="lug-tab px-4 py-2 rounded-full text-xs font-semibold bg-ink text-cream whitespace-nowrap">Hand Carry</button>
+          <button type="button" data-lug-tab="cabin" class="lug-tab px-4 py-2 rounded-full text-xs font-semibold bg-paper border border-borderwarm text-muted whitespace-nowrap">Cabin Bag (7kg)</button>
+          <button type="button" data-lug-tab="checkin" class="lug-tab px-4 py-2 rounded-full text-xs font-semibold bg-paper border border-borderwarm text-muted whitespace-nowrap">Check-in Luggage</button>
+        </div>
+
+        <!-- 3 Columns on Desktop, Tabbed on Mobile -->
+        <div class="no-tap-nav grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Hand Carry -->
+          <div id="lug-panel-hand" class="lug-panel journal-card bg-paper border border-borderwarm rounded-2xl p-5 md:block">
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="font-serif text-lg font-semibold" data-edit-id="s3_hand_title">Hand Carry</h3>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-terracotta-soft text-terracotta font-semibold" data-edit-id="s3_hand_badge">Personal Item</span>
+            </div>
+            <div id="list-handcarry" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Cabin Bag -->
+          <div id="lug-panel-cabin" class="lug-panel journal-card bg-paper border border-borderwarm rounded-2xl p-5 hidden md:block">
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="font-serif text-lg font-semibold" data-edit-id="s3_cabin_title">Cabin Bag</h3>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-lavender-soft text-ink font-semibold" data-edit-id="s3_cabin_badge">7kg Max</span>
+            </div>
+            <div id="list-cabin" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Check-in Luggage -->
+          <div id="lug-panel-checkin" class="lug-panel journal-card bg-paper border border-borderwarm rounded-2xl p-5 hidden md:block">
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="font-serif text-lg font-semibold" data-edit-id="s3_checkin_title">Check-in (Jessa and Cassie)</h3>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sage-soft text-ink font-semibold" data-edit-id="s3_checkin_badge">Main Bag</span>
+            </div>
+            <div id="list-checkin" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SLIDE 4: IMMIGRATION REQUIREMENTS
+         ====================================================== -->
+    <section id="slide-3" class="slide px-4 sm:px-8 pt-16 sm:pt-12 pb-28">
+      <div class="max-w-5xl mx-auto">
+        <header class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold" data-edit-id="s4_eyebrow">04 • Visa-Free Entry</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink" data-edit-id="s4_title">Immigration Checklist</h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-sage-soft border border-sage/35 text-xs font-semibold text-ink" data-edit-id="s4_badge">
+            Cassie and Jessa
+          </span>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Checklist -->
+          <div class="no-tap-nav journal-card lg:col-span-7 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6">
+            <p class="text-xs text-muted mb-4 leading-relaxed" data-edit-id="s4_intro">
+              Taiwan's visa-free entry for Philippine passport holders is extended through <strong>July 31, 2027</strong> (up to 14 days). Keep printed copies inside a clear folder in your hand carry.
+            </p>
+            <div id="list-immigration" class="space-y-3"></div>
+          </div>
+
+          <!-- Quick IO Q&A Card -->
+          <div class="no-tap-nav lg:col-span-5 flex flex-col gap-4">
+            <div class="journal-card bg-lavender-soft/70 border border-lavender/50 rounded-2xl p-5 sm:p-6 washi-tape">
+              <h3 class="font-serif text-xl font-semibold mb-1" data-edit-id="s4_qa_title">IO Quick Q&amp;A Tips</h3>
+              <p class="font-hand text-xl text-muted mb-3" data-edit-id="s4_qa_sub">What the officer might ask students funding their own trip</p>
+              <ul class="space-y-3 text-xs sm:text-[13px] text-ink/90 leading-relaxed">
+                <li data-edit-id="s4_qa_1">
+                  <strong class="block text-terracotta">“Sinong kasama mo at anong gagawin sa Taiwan?”</strong>
+                  Answer calmly: “Leisure trip po for 5 days and 4 nights with my friend/partner (Cassie).”
+                </li>
+                <li data-edit-id="s4_qa_2">
+                  <strong class="block text-terracotta">“Student ka, saan galing yung funds?”</strong>
+                  “Personal savings / ipon po from my allowance and side hustles/stipend.” Show your bank certificate, passbook, or GCash/Maya statement.
+                </li>
+                <li data-edit-id="s4_qa_3">
+                  <strong class="block text-terracotta">“Kailan ang balik mo sa Pilipinas?”</strong>
+                  Have your confirmed return ticket and printed 5D4N itinerary ready to show.
+                </li>
+                <li data-edit-id="s4_qa_4">
+                  <strong class="block text-terracotta">Golden Rule:</strong>
+                  Smile, be honest, answer only what is asked, and keep all docs organized in one envelope.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SLIDE 5: 5D4N REALISTIC SAMPLE ITINERARY (Tappable Photos)
+         ====================================================== -->
+    <section id="slide-4" class="slide px-4 sm:px-8 pt-16 sm:pt-12 pb-28">
+      <div class="max-w-5xl mx-auto">
+        <header class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold" data-edit-id="s5_eyebrow">05 • ITINERARY</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink" data-edit-id="s5_title">5D4N Taipei Itinerary</h2>
+          </div>
+          <p class="font-hand text-2xl text-terracotta" data-edit-id="s5_hand">Tap a day to explore</p>
+        </header>
+
+        <!-- Day Tabs -->
+        <div class="no-tap-nav flex gap-2 mb-5 overflow-x-auto pb-1">
+          <button type="button" data-day="1" class="itin-tab px-4 py-2 rounded-full text-xs font-semibold bg-ink text-cream whitespace-nowrap transition">Day 1 • Arrival &amp; Ximending</button>
+          <button type="button" data-day="2" class="itin-tab px-4 py-2 rounded-full text-xs font-semibold bg-paper border border-borderwarm text-muted whitespace-nowrap transition hover:border-terracotta">Day 2 • Qingtiangang + Beitou</button>
+          <button type="button" data-day="3" class="itin-tab px-4 py-2 rounded-full text-xs font-semibold bg-paper border border-borderwarm text-muted whitespace-nowrap transition hover:border-terracotta">Day 3 • Shifen &amp; Jiufen</button>
+          <button type="button" data-day="4" class="itin-tab px-4 py-2 rounded-full text-xs font-semibold bg-paper border border-borderwarm text-muted whitespace-nowrap transition hover:border-terracotta">Day 4 • Yehliu + North Coast</button>
+          <button type="button" data-day="5" class="itin-tab px-4 py-2 rounded-full text-xs font-semibold bg-paper border border-borderwarm text-muted whitespace-nowrap transition hover:border-terracotta">Day 5 • Sightseeing + Departure</button>
+        </div>
+
+        <!-- Itinerary Content Card -->
+        <div id="itin-card" class="no-tap-nav journal-card bg-paper border border-borderwarm rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SLIDE 6: OOTD & SHOPPING LINK PLANNER
+         ====================================================== -->
+    <section id="slide-5" class="slide px-4 sm:px-8 pt-16 sm:pt-12 pb-28">
+      <div class="max-w-5xl mx-auto">
+        <header class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold" data-edit-id="s6_eyebrow">06 • Taiwan OOTD</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink" data-edit-id="s6_title">OOTD &amp; Shopping Links</h2>
+          </div>
+          <p class="text-xs text-muted" data-edit-id="s6_sub">Saved automatically in your browser as you paste links.</p>
+        </header>
+
+        <div id="ootd-grid" class="no-tap-nav grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SLIDE 7: TRAVEL GUIDE EXTRAS (QUICK CHEAT SHEET)
+         ====================================================== -->
+    <section id="slide-6" class="slide px-4 sm:px-8 pt-16 sm:pt-12 pb-28">
+      <div class="max-w-5xl mx-auto">
+        <header class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold" data-edit-id="s7_eyebrow">07 • Guide</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink" data-edit-id="s7_title">First-Timer Travel Guide</h2>
+          </div>
+          <p class="font-hand text-2xl text-sage" data-edit-id="s7_hand">Little notes that save time &amp; NT$ 📝</p>
+        </header>
+
+        <div class="no-tap-nav grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="journal-card bg-paper border border-borderwarm rounded-2xl p-5 washi-tape">
+            <h3 class="font-serif text-lg font-semibold mb-2" data-edit-id="s7_c1_t">🌦️ Weather &amp; Packing</h3>
+            <p class="text-xs sm:text-[13px] text-muted leading-relaxed" data-edit-id="s7_c1_p">
+              Taiwan weather shifts quickly—especially in Jiufen (windy &amp; misty). Bring a compact folding umbrella, light windbreaker, and comfy shoes with grip for wet stone stairs.
+            </p>
+          </div>
+          <div class="journal-card bg-paper border border-borderwarm rounded-2xl p-5 washi-tape washi-sage">
+            <h3 class="font-serif text-lg font-semibold mb-2" data-edit-id="s7_c2_t">🚇 EasyCard &amp; MRT</h3>
+            <p class="text-xs sm:text-[13px] text-muted leading-relaxed" data-edit-id="s7_c2_p">
+              Buy an EasyCard at Taoyuan Airport (TPE) or any 7-Eleven/FamilyMart. Tap in &amp; out for MRT, buses, YouBike, and convenience stores. No eating or drinking inside the MRT!
+            </p>
+          </div>
+          <div class="journal-card bg-paper border border-borderwarm rounded-2xl p-5 washi-tape washi-terra">
+            <h3 class="font-serif text-lg font-semibold mb-2" data-edit-id="s7_c3_t">💵 Cash &amp; Payments</h3>
+            <p class="text-xs sm:text-[13px] text-muted leading-relaxed" data-edit-id="s7_c3_p">
+              Night markets (Raohe, Shilin, Ningxia) and small eateries are mostly cash (NT$). Use debit/credit cards in malls, Uniqlo, and Don Quijote. Keep coins handy for buses.
+            </p>
+          </div>
+          <div class="journal-card bg-paper border border-borderwarm rounded-2xl p-5">
+            <h3 class="font-serif text-lg font-semibold mb-2" data-edit-id="s7_c4_t">📱 Best Free Apps</h3>
+            <ul class="text-xs sm:text-[13px] text-muted space-y-1.5">
+              <li data-edit-id="s7_c4_1">• <strong>Google Maps:</strong> Reliable MRT &amp; bus routes.</li>
+              <li data-edit-id="s7_c4_2">• <strong>Google Translate:</strong> Camera mode for menus.</li>
+              <li data-edit-id="s7_c4_3">• <strong>Taiwan Bus / Bus+:</strong> Live bus arrival times.</li>
+              <li data-edit-id="s7_c4_4">• <strong>Klook:</strong> Easy eSIM &amp; Shifen/Jiufen day tours.</li>
+            </ul>
+          </div>
+          <div class="journal-card bg-paper border border-borderwarm rounded-2xl p-5">
+            <h3 class="font-serif text-lg font-semibold mb-2" data-edit-id="s7_c5_t">🔌 Plugs &amp; Connectivity</h3>
+            <p class="text-xs sm:text-[13px] text-muted leading-relaxed" data-edit-id="s7_c5_p">
+              Taiwan uses Type A/B plugs (same flat prongs as the Philippines, 110V). Most phone chargers work without an adapter—just grab a budget eSIM or airport SIM card.
+            </p>
+          </div>
+          <div class="journal-card bg-terracotta-soft/75 border border-terracotta/30 rounded-2xl p-5">
+            <h3 class="font-serif text-lg font-semibold mb-2" data-edit-id="s7_c6_t">🆘 Emergency &amp; MECO</h3>
+            <p class="text-xs sm:text-[13px] text-ink/85 leading-relaxed" data-edit-id="s7_c6_p">
+              Taiwan Emergency: <strong>110</strong> (Police) / <strong>119</strong> (Ambulance/Fire).<br>
+              Save the Manila Economic and Cultural Office (MECO) Taipei address &amp; hotline in your notes before flying.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SLIDE 8: POLAROID PHOTO ALBUM ("MEMORIES TOGETHER")
+         ====================================================== -->
+    <section id="slide-7" class="slide px-4 sm:px-8 pt-16 sm:pt-12 pb-28">
+      <div class="max-w-5xl mx-auto">
+        <header class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold" data-edit-id="s8_eyebrow">08 • Scrapbook</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink" data-edit-id="s8_title">Memories Together</h2>
+          </div>
+          <p class="font-hand text-2xl sm:text-3xl text-terracotta" data-edit-id="s8_hand">30 little Taiwan memories ♡</p>
+        </header>
+
+        <div id="polaroid-grid" class="no-tap-nav grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 pb-6"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         BOTTOM NAVIGATION BAR (Floating Prev / Dots / Next)
+         ====================================================== -->
+    <nav class="no-tap-nav fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 px-3.5 py-2 rounded-full bg-paper/95 backdrop-blur-md border border-borderwarm shadow-[0_12px_30px_-10px_rgba(47,42,38,0.22)]">
+      <button id="btn-prev" type="button" aria-label="Previous slide" class="w-9 h-9 rounded-full flex items-center justify-center border border-borderwarm bg-cream text-ink hover:border-terracotta hover:text-terracotta disabled:opacity-35 disabled:cursor-not-allowed transition">
+        ←
+      </button>
+
+      <div id="dot-indicators" class="flex items-center gap-1.5 px-1"></div>
+
+      <span id="slide-counter" class="text-[11px] font-semibold text-muted w-9 text-center">1/8</span>
+
+      <button id="btn-next" type="button" aria-label="Next slide" class="w-9 h-9 rounded-full flex items-center justify-center border border-ink bg-ink text-cream hover:bg-terracotta hover:border-terracotta disabled:opacity-35 disabled:cursor-not-allowed transition">
+        →
+      </button>
+    </nav>
+
+    <!-- Subtle Toast Feedback -->
+    <div id="toast" class="fixed top-16 right-4 sm:top-5 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-cream text-xs font-medium shadow-lg pointer-events-none opacity-0 translate-y-[-8px]">
+      Saved!
+    </div>
+
+  </div>
+
+  <script>
+    /* ============================================================
+       STATE & PERSISTENCE HELPERS (localStorage)
+       ============================================================ */
+    const STORAGE_KEY = 'taiwan_2027_cassie_final_v1';
+    const TOTAL_SLIDES = 8;
+    let currentSlide = 0;
+    let currentItinDay = 1;
+    let isEditMode = false;
+
+    const defaultState = {
+      iponTarget: 25000,
+      iponSaved: 0,
+      transitGoing: 2500,
+      transitReturn: 2500,
+      transitRoundtrip: false,
+      checks: {},
+      checklists: {
+        budget: [
+          'Round-trip Flight MNL–TPE (Seat sale goal: ₱4,500–₱6,500)',
+          '4N Hotel / Hostel split (est. ₱3,500–₱5,000 / person)',
+          'Food, Cafes & Night Markets (est. ₱4,500)',
+          'Day Tours / Klook (Shifen & Jiufen, eSIM — est. ₱2,000)',
+          'MRT, Airport Express & EasyCard (est. ₱1,500)',
+          'Pocket Money & Pasalubong (est. ₱4,000)',
+          'PH Travel Tax (₱1,620) & Terminal Fee',
+          'Marinduque to NAIA Straight Van (₱2,500 going)',
+        ],
+        milestone: [
+          'Month 1: Open dedicated Taiwan Ipon wallet (GCash/Maya/Bank)',
+          'Save first ₱2,500 — starter flight fund',
+          'Weekly habit: Set aside ₱300–₱500 from allowance / side hustle',
+          'Hit ₱8,000 — book promo round-trip tickets!',
+          'Hit ₱15,000 — lock in 4N Taipei hotel / hostel booking',
+          'Hit ₱20,000 — ready for bank cert & immigration proof',
+          'Hit ₱25,000 — fully funded for Taiwan 2027!',
+        ],
+        transit: [
+          'Book straight van seat (Marinduque to NAIA)',
+          'Confirm pick-up time, point & driver contact number',
+          'Prepare ₱2,500 exact fare (going)',
+          'Double-check NAIA terminal (Terminal 1/2/3) & flight buffer time',
+        ],
+        hand: [
+          'Passport (valid 6+ months)',
+          'Printed docs (tickets, hotel, itinerary, school proof)',
+          'Phone, powerbank & charging cable (always in carry-on!)',
+          'Wallet (PHP + NT$ cash, IDs, ATM card)',
+          'Compact folding umbrella',
+          'Earphones / headphones',
+          'Light jacket or cardigan for the plane',
+          'Makeup for retouch',
+        ],
+        cabin: [
+          'Liquids ≤100ml in a clear ziplock bag',
+          'Travel-sized toiletries & skincare',
+          '1 spare outfit & undergarments',
+          'Comfy slippers / flip-flops',
+          'Sunglasses & lip balm',
+          'Universal charger / power adapter',
+          'Make-Up',
+        ],
+        checkin: [
+          'Main outfits (Days 1–5) + sleepwear',
+          'Comfy walking shoes with grip (for Jiufen stairs)',
+          'Quick-dry towel',
+          'Extra space reserved for pasalubong',
+          'Foldable eco tote bag for shopping',
+          'Basic meds & first aid kit (Biogesic, band-aids, meds)',
+        ],
+        immig: [
+          'Passport (valid at least 6 months beyond travel date)',
+          'Confirmed Round-trip Flight Itinerary (MNL–TPE–MNL)',
+          'Confirmed 4N Hotel / Hostel Booking',
+          'Philippine eTravel QR Code (free, submit before departure)',
+          'Taiwan Arrival Card / TWAC (online within 7 days before arrival)',
+          'Student Proof: Valid School ID + COR / Certificate of Enrollment',
+          'Financial Proof (Ipon): Bank Certificate / Passbook / GCash or Maya statements showing savings history',
+          'Printed 5D4N Itinerary & Emergency Contacts',
+        ],
+      },
+      itineraryImages: {},
+      customBg: '',
+      textEdits: {},
+      ootd: {
+        1: { outfit: '', buy: '', note: '', status: 'Wishlist' },
+        2: { outfit: '', buy: '', note: '', status: 'Wishlist' },
+        3: { outfit: '', buy: '', note: '', status: 'Wishlist' },
+        4: { outfit: '', buy: '', note: '', status: 'Wishlist' },
+        5: { outfit: '', buy: '', note: '', status: 'Wishlist' },
+      },
+      polaroids: [
+        {
+                "id": 0,
+                "caption": "Day 1 • Arrival",
+                "date": "",
+                "img": "",
+                "rot": "-2deg"
+        },
+        {
+                "id": 1,
+                "caption": "Ximending",
+                "date": "",
+                "img": "",
+                "rot": "1.5deg"
+        },
+        {
+                "id": 2,
+                "caption": "Rainbow Crossing",
+                "date": "",
+                "img": "",
+                "rot": "-1.2deg"
+        },
+        {
+                "id": 3,
+                "caption": "The Red House",
+                "date": "",
+                "img": "",
+                "rot": "2deg"
+        },
+        {
+                "id": 4,
+                "caption": "Longshan Temple",
+                "date": "",
+                "img": "",
+                "rot": "-1.8deg"
+        },
+        {
+                "id": 5,
+                "caption": "Day 2 • Qingtiangang",
+                "date": "",
+                "img": "",
+                "rot": "1.2deg"
+        },
+        {
+                "id": 6,
+                "caption": "Yangmingshan",
+                "date": "",
+                "img": "",
+                "rot": "-2deg"
+        },
+        {
+                "id": 7,
+                "caption": "Beitou",
+                "date": "",
+                "img": "",
+                "rot": "1.5deg"
+        },
+        {
+                "id": 8,
+                "caption": "Thermal Valley",
+                "date": "",
+                "img": "",
+                "rot": "-1.2deg"
+        },
+        {
+                "id": 9,
+                "caption": "Taipei 101",
+                "date": "",
+                "img": "",
+                "rot": "2deg"
+        },
+        {
+                "id": 10,
+                "caption": "Elephant Mountain",
+                "date": "",
+                "img": "",
+                "rot": "-1.8deg"
+        },
+        {
+                "id": 11,
+                "caption": "Raohe Night Market",
+                "date": "",
+                "img": "",
+                "rot": "1.2deg"
+        },
+        {
+                "id": 12,
+                "caption": "Day 3 • Shifen",
+                "date": "",
+                "img": "",
+                "rot": "-2deg"
+        },
+        {
+                "id": 13,
+                "caption": "Shifen Waterfall",
+                "date": "",
+                "img": "",
+                "rot": "1.5deg"
+        },
+        {
+                "id": 14,
+                "caption": "Sky Lantern",
+                "date": "",
+                "img": "",
+                "rot": "-1.2deg"
+        },
+        {
+                "id": 15,
+                "caption": "Golden Waterfall",
+                "date": "",
+                "img": "",
+                "rot": "2deg"
+        },
+        {
+                "id": 16,
+                "caption": "Jiufen Old Street",
+                "date": "",
+                "img": "",
+                "rot": "-1.8deg"
+        },
+        {
+                "id": 17,
+                "caption": "A-Mei Tea House",
+                "date": "",
+                "img": "",
+                "rot": "1.2deg"
+        },
+        {
+                "id": 18,
+                "caption": "Day 4 • Yehliu",
+                "date": "",
+                "img": "",
+                "rot": "-2deg"
+        },
+        {
+                "id": 19,
+                "caption": "Tiaoshi",
+                "date": "",
+                "img": "",
+                "rot": "1.5deg"
+        },
+        {
+                "id": 20,
+                "caption": "Fugui Cape",
+                "date": "",
+                "img": "",
+                "rot": "-1.2deg"
+        },
+        {
+                "id": 21,
+                "caption": "Tamsui Old Street",
+                "date": "",
+                "img": "",
+                "rot": "2deg"
+        },
+        {
+                "id": 22,
+                "caption": "Lover’s Bridge",
+                "date": "",
+                "img": "",
+                "rot": "-1.8deg"
+        },
+        {
+                "id": 23,
+                "caption": "Day 5 • Taipei",
+                "date": "",
+                "img": "",
+                "rot": "1.2deg"
+        },
+        {
+                "id": 24,
+                "caption": "Chiang Kai-shek Memorial",
+                "date": "",
+                "img": "",
+                "rot": "-2deg"
+        },
+        {
+                "id": 25,
+                "caption": "Liberty Square",
+                "date": "",
+                "img": "",
+                "rot": "1.5deg"
+        },
+        {
+                "id": 26,
+                "caption": "Dihua Street",
+                "date": "",
+                "img": "",
+                "rot": "-1.2deg"
+        },
+        {
+                "id": 27,
+                "caption": "Food Memories",
+                "date": "",
+                "img": "",
+                "rot": "2deg"
+        },
+        {
+                "id": 28,
+                "caption": "Our Favorite Photo",
+                "date": "",
+                "img": "",
+                "rot": "-1.8deg"
+        },
+        {
+                "id": 29,
+                "caption": "See you soon, Taiwan!",
+                "date": "",
+                "img": "",
+                "rot": "1.2deg"
+        }
+],
+    };
+
+    function cloneObj(obj) {
+      return typeof structuredClone === 'function'
+        ? structuredClone(obj)
+        : JSON.parse(JSON.stringify(obj));
+    }
+
+    function normalizePolaroids(existing) {
+      const slots = cloneObj(defaultState.polaroids);
+      if (Array.isArray(existing)) {
+        existing.slice(0, 30).forEach((item, index) => {
+          if (item && typeof item === 'object') slots[index] = { ...slots[index], ...item, id: index };
+        });
+      }
+      return slots;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneObj(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneObj(defaultState),
+          ...parsed,
+          checks: { ...(parsed.checks || {}) },
+          checklists: {
+            ...cloneObj(defaultState.checklists),
+            ...(parsed.checklists || {}),
+          },
+          itineraryImages: { ...(parsed.itineraryImages || {}) },
+          customBg: typeof parsed.customBg === 'string' ? parsed.customBg : '',
+          textEdits: { ...(parsed.textEdits || {}) },
+          ootd: { ...cloneObj(defaultState.ootd), ...(parsed.ootd || {}) },
+          polaroids: normalizePolaroids(parsed.polaroids),
+        };
+      } catch (e) {
+        return cloneObj(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Browser storage is full or unavailable. Export a backup to keep your changes.');
+      }
+    }
+
+    // Resize and compress photos before saving; this prevents most mobile storage failures.
+    function readOptimizedImage(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('Please choose an image file.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read that image.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('That image could not be opened.'));
+          img.onload = () => {
+            const maxSide = 1500;
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-[-8px]');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-[-8px]');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 1900);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;');
+    }
+
+    /* ============================================================
+       GENERIC CHECKLIST RENDERER (Always Tappable; Editable in Edit Mode)
+       ============================================================ */
+    function renderChecklist(containerId, prefix) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (!Array.isArray(state.checklists[prefix])) {
+        state.checklists[prefix] = [...(defaultState.checklists[prefix] || [])];
+      }
+      const items = state.checklists[prefix];
+      el.innerHTML = '';
+
+      items.forEach((label, idx) => {
+        const key = `${prefix}_${idx}`;
+        const checked = !!state.checks[key];
+        const row = document.createElement('div');
+        row.className = 'checklist-row flex items-start justify-between gap-2 group';
+        row.innerHTML = `
+          <label class="flex items-start gap-2.5 text-xs sm:text-[13px] text-ink/90 leading-snug flex-1 min-w-0 cursor-pointer">
+            <input type="checkbox" class="journal-check mt-0.5 shrink-0" data-key="${key}" ${checked ? 'checked' : ''}>
+            <span
+              class="checklist-label flex-1 min-w-0"
+              contenteditable="${isEditMode ? 'true' : 'false'}"
+              spellcheck="false"
+              data-prefix="${prefix}"
+              data-idx="${idx}"
+            >${escapeHtml(label)}</span>
+          </label>
+          <button
+            type="button"
+            title="Remove item"
+            class="edit-only-btn text-muted hover:text-terracotta text-xs px-1.5 py-0.5 rounded shrink-0"
+          >✕</button>
+        `;
+
+        const checkboxEl = row.querySelector('.journal-check');
+        const labelEl = row.querySelector('.checklist-label');
+
+        checkboxEl.addEventListener('change', (e) => {
+          state.checks[key] = e.target.checked;
+          saveState();
+        });
+
+        labelEl.addEventListener('click', (e) => {
+          if (isEditMode) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        });
+        labelEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            labelEl.blur();
+          }
+        });
+        const commitLabelEdit = () => {
+          if (!isEditMode) return;
+          const nextText = (labelEl.textContent || '').replace(/\s+/g, ' ').trim();
+          state.checklists[prefix][idx] = nextText;
+          saveState();
+        };
+        labelEl.addEventListener('input', commitLabelEdit);
+        labelEl.addEventListener('blur', commitLabelEdit);
+
+        row.querySelector('button').addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.checklists[prefix].splice(idx, 1);
+          const newChecks = { ...state.checks };
+          Object.keys(newChecks).forEach((k) => {
+            if (k.startsWith(`${prefix}_`)) delete newChecks[k];
+          });
+          for (let i = 0; i < state.checklists[prefix].length; i++) {
+            const oldIdx = i >= idx ? i + 1 : i;
+            if (state.checks[`${prefix}_${oldIdx}`]) {
+              newChecks[`${prefix}_${i}`] = true;
+            }
+          }
+          state.checks = newChecks;
+          saveState();
+          renderChecklist(containerId, prefix);
+          showToast('Item removed.');
+        });
+
+        el.appendChild(row);
+      });
+
+      // Add custom item row (visible in Edit Mode)
+      const addRow = document.createElement('div');
+      addRow.className = 'edit-only-control items-center gap-2 pt-2.5 mt-2 border-t border-borderwarm/70';
+      addRow.innerHTML = `
+        <input
+          type="text"
+          placeholder="+ Add custom item..."
+          class="flex-1 rounded-xl border border-borderwarm bg-cream px-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-sage"
+        >
+        <button
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-sage-soft border border-sage/40 text-xs font-semibold text-ink hover:bg-sage hover:text-cream transition shrink-0"
+        >Add</button>
+      `;
+
+      const input = addRow.querySelector('input');
+      const addBtn = addRow.querySelector('button');
+      const handleAdd = () => {
+        const val = input.value.trim();
+        if (!val) return;
+        state.checklists[prefix].push(val);
+        saveState();
+        renderChecklist(containerId, prefix);
+        showToast('Item added!');
+      };
+      addBtn.addEventListener('click', handleAdd);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleAdd();
+        }
+      });
+
+      el.appendChild(addRow);
+    }
+
+    function renderAllChecklists() {
+      renderChecklist('budget-items', 'budget');
+      renderChecklist('ipon-milestones', 'milestone');
+      renderChecklist('list-transit', 'transit');
+      renderChecklist('list-handcarry', 'hand');
+      renderChecklist('list-cabin', 'cabin');
+      renderChecklist('list-checkin', 'checkin');
+      renderChecklist('list-immigration', 'immig');
+    }
+
+    /* ============================================================
+       SLIDE 2: IPON CHALLENGE & BUDGET
+       ============================================================ */
+    const targetInput = document.getElementById('ipon-target');
+    const savedInput = document.getElementById('ipon-saved');
+
+    function updateIponUI() {
+      const target = Math.max(0, Number(state.iponTarget) || 0);
+      const saved = Math.max(0, Number(state.iponSaved) || 0);
+      const rem = Math.max(0, target - saved);
+      const pct = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
+      document.getElementById('ipon-remaining').textContent = `₱${rem.toLocaleString()}`;
+      document.getElementById('ipon-percent').textContent = `${pct}%`;
+      document.getElementById('ipon-bar').style.width = `${pct}%`;
+    }
+
+    targetInput.value = state.iponTarget;
+    savedInput.value = state.iponSaved;
+    targetInput.addEventListener('input', () => {
+      state.iponTarget = Number(targetInput.value) || 0;
+      updateIponUI();
+      saveState();
+    });
+    savedInput.addEventListener('input', () => {
+      state.iponSaved = Number(savedInput.value) || 0;
+      updateIponUI();
+      saveState();
+    });
+    updateIponUI();
+
+    // Marinduque -> NAIA Straight Van calculator
+    const transitGoingInput = document.getElementById('transit-going');
+    const transitReturnInput = document.getElementById('transit-return');
+    const transitRoundtripInput = document.getElementById('transit-roundtrip');
+    const transitTotalEl = document.getElementById('transit-total');
+
+    function updateTransitUI() {
+      const going = Math.max(0, Number(state.transitGoing) || 0);
+      const ret = Math.max(0, Number(state.transitReturn) || 0);
+      const isRT = !!state.transitRoundtrip;
+      const total = isRT ? going + ret : going;
+      transitReturnInput.disabled = !isRT;
+      transitReturnInput.classList.toggle('opacity-50', !isRT);
+      transitTotalEl.textContent = `₱${total.toLocaleString()}`;
+    }
+
+    transitGoingInput.value = state.transitGoing;
+    transitReturnInput.value = state.transitReturn;
+    transitRoundtripInput.checked = !!state.transitRoundtrip;
+
+    transitGoingInput.addEventListener('input', () => {
+      state.transitGoing = Number(transitGoingInput.value) || 0;
+      updateTransitUI();
+      saveState();
+    });
+    transitReturnInput.addEventListener('input', () => {
+      state.transitReturn = Number(transitReturnInput.value) || 0;
+      updateTransitUI();
+      saveState();
+    });
+    transitRoundtripInput.addEventListener('change', () => {
+      state.transitRoundtrip = transitRoundtripInput.checked;
+      updateTransitUI();
+      saveState();
+    });
+    updateTransitUI();
+
+    /* ============================================================
+       SLIDE 3: LUGGAGE MOBILE TABS
+       ============================================================ */
+    document.querySelectorAll('.lug-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.lugTab;
+        document.querySelectorAll('.lug-tab').forEach((b) => {
+          const active = b.dataset.lugTab === target;
+          b.className = active
+            ? 'lug-tab px-4 py-2 rounded-full text-xs font-semibold bg-ink text-cream whitespace-nowrap'
+            : 'lug-tab px-4 py-2 rounded-full text-xs font-semibold bg-paper border border-borderwarm text-muted whitespace-nowrap';
+        });
+        document.querySelectorAll('.lug-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `lug-panel-${target}`);
+          p.classList.add('md:block');
+        });
+      });
+    });
+
+    /* ============================================================
+       SLIDE 5: 5D4N ITINERARY (with Tappable & Editable Photos)
+       ============================================================ */
+    const itineraryData = {
+      1: {
+        title: 'Day 1 • Arrival + Ximending',
+        spend: 'Arrival day • Airport transfer, meals & shopping',
+        img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/900x600/E6EEE8/2F2A26?text=Arrival+%2B+Ximending',
+        transit: 'Taoyuan Airport → Taipei Main Station → Ximending',
+        stops: [
+          ['11:00 AM', 'Arrival at Taoyuan International Airport.'],
+          ['12:00 PM', 'Immigration, baggage claim, and airport procedures.'],
+          ['12:30 PM', 'Take Airport MRT Express to Taipei Main Station (around 35–40 minutes).'],
+          ['01:30 PM', 'Travel to hotel, check in or leave luggage, and have lunch.'],
+          ['03:00 PM', 'Head to Ximending.'],
+          ['03:15 PM', 'Visit Rainbow Six / Rainbow Crossing (Ximen MRT Exit 6).'],
+          ['03:45 PM', 'Visit The Red House.'],
+          ['04:30 PM', 'Explore Ximending shopping streets and photo spots.'],
+          ['06:00 PM', 'Visit Longshan Temple.'],
+          ['07:00 PM', 'Dinner around Ximending.'],
+          ['08:00 PM', 'Free time and shopping.'],
+        ],
+      },
+      2: {
+        title: 'Day 2 • Qingtiangang + Beitou + Taipei 101',
+        spend: 'Nature, hot-spring district, city views & night market',
+        img: 'https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/900x600/EFEBF5/2F2A26?text=Qingtiangang+Beitou+Taipei+101',
+        transit: 'MRT + Yangmingshan bus connections',
+        stops: [
+          ['06:30 AM', 'Breakfast.'],
+          ['07:00 AM', 'Travel to Yangmingshan National Park.'],
+          ['08:30 AM', 'Visit Qingtiangang Grassland.'],
+          ['10:00 AM', 'Travel to Beitou.'],
+          ['11:00 AM', 'Visit Beitou Hot Spring Museum.'],
+          ['11:30 AM', 'Visit Beitou Library.'],
+          ['12:00 PM', 'Visit Thermal Valley.'],
+          ['01:00 PM', 'Lunch.'],
+          ['02:00 PM', 'Travel to Taipei 101.'],
+          ['03:00 PM', 'Explore Taipei 101 and surrounding photo spots.'],
+          ['04:30 PM', 'Optional: hike Elephant Mountain for the Taipei skyline view.'],
+          ['06:30 PM', 'Travel to Raohe Night Market.'],
+          ['07:00 PM', 'Dinner and food trip at Raohe Night Market.'],
+          ['08:30 PM', 'Return to hotel.'],
+        ],
+      },
+      3: {
+        title: 'Day 3 • Shifen + Golden Waterfall + Jiufen',
+        spend: 'North/East Coast day trip',
+        img: 'https://images.unsplash.com/photo-1508248467877-aec1b08de376?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/900x600/F8EAE5/2F2A26?text=Shifen+Waterfall+Jiufen',
+        transit: 'Recommended: Klook North/East Coast day tour, provided all stops are included',
+        stops: [
+          ['06:30 AM', 'Breakfast.'],
+          ['07:00 AM', 'Meet-up and departure from Taipei.'],
+          ['09:00 AM', 'Visit Shifen Waterfall.'],
+          ['10:00 AM', 'Visit Shifen Suspension Bridge.'],
+          ['10:30 AM', 'Explore Shifen Old Street.'],
+          ['11:00 AM', 'Experience the sky lantern activity (optional).'],
+          ['12:00 PM', 'Lunch.'],
+          ['01:00 PM', 'Travel to Golden Waterfall.'],
+          ['01:30 PM', 'Photo stop at Golden Waterfall.'],
+          ['02:00 PM', 'Travel to Jiufen.'],
+          ['03:00 PM', 'Explore Jiufen Old Street.'],
+          ['04:00 PM', 'Visit A-Mei Tea House for the famous exterior photo spot.'],
+          ['05:30 PM', 'Enjoy the views and explore more of Jiufen.'],
+          ['06:30 PM', 'Travel back to Taipei.'],
+          ['08:00 PM', 'Dinner and return to hotel.'],
+        ],
+      },
+      4: {
+        title: 'Day 4 • Yehliu Geopark + Tiaoshi + Fugui Cape',
+        spend: 'North Coast sightseeing + Tamsui sunset',
+        img: 'https://images.unsplash.com/photo-1571406252241-db0280bd36cd?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/900x600/E6EEE8/2F2A26?text=Yehliu+North+Coast+Tamsui',
+        transit: 'Recommended: Klook North Coast day tour or carefully planned public transportation',
+        stops: [
+          ['06:30 AM', 'Breakfast.'],
+          ['07:00 AM', 'Depart from Taipei.'],
+          ['09:00 AM', 'Visit Yehliu Geopark.'],
+          ['11:00 AM', 'Travel to Tiaoshi Bus Stop.'],
+          ['11:45 AM', 'Photo stop at Tiaoshi Bus Stop.'],
+          ['12:15 PM', 'Lunch.'],
+          ['01:15 PM', 'Visit Fugui Cape Lighthouse (optional, depending on tour route and transport).'],
+          ['02:30 PM', 'Travel back toward Tamsui.'],
+          ['04:00 PM', 'Explore Tamsui Old Street.'],
+          ['05:00 PM', 'Visit Fisherman’s Wharf and Lover’s Bridge.'],
+          ['05:30 PM', 'Enjoy the sunset if weather permits.'],
+          ['06:30 PM', 'Travel back to Taipei.'],
+          ['08:00 PM', 'Dinner and return to hotel.'],
+        ],
+      },
+      5: {
+        title: 'Day 5 • Last-Minute Sightseeing + Departure',
+        spend: 'Departure day • Souvenirs, airport transfer & flight',
+        img: 'https://images.unsplash.com/photo-1470004914212-05527e49370b?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/900x600/EFEBF5/2F2A26?text=Taipei+Departure+Day',
+        transit: 'Taipei MRT → Taipei Main Station → Taoyuan Airport',
+        stops: [
+          ['07:00 AM', 'Breakfast and prepare luggage.'],
+          ['08:00 AM', 'Visit Chiang Kai-shek Memorial Hall.'],
+          ['09:00 AM', 'Explore Liberty Square and take photos.'],
+          ['10:00 AM', 'Visit Dihua Street for souvenirs and local shops.'],
+          ['11:30 AM', 'Lunch.'],
+          ['12:15 PM', 'Return to hotel and collect luggage.'],
+          ['01:00 PM', 'Travel to Taipei Main Station.'],
+          ['01:30 PM', 'Take Airport MRT Express to Taoyuan International Airport.'],
+          ['02:15–02:30 PM', 'Arrive at the airport and prepare for check-in.'],
+          ['06:00 PM', 'Departure from Taiwan.'],
+        ],
+      },
+    };
+
+    function renderItineraryDay(day) {
+      currentItinDay = Number(day);
+      const d = itineraryData[day];
+      const customImg = state.itineraryImages?.[day];
+      const activeSrc = customImg || d.img;
+      const card = document.getElementById('itin-card');
+      card.innerHTML = `
+        <label role="button" aria-label="Tap to choose or change this day photo" class="photo-editable md:col-span-5 relative min-h-[220px] md:min-h-[340px] bg-sage-soft cursor-pointer block overflow-hidden group">
+          <img
+            src="${activeSrc}"
+            alt="${escapeAttr(d.title)}"
+            onerror="this.onerror=null;this.src='${d.fallback}';"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          >
+          <div class="photo-badge absolute top-3 right-3 px-3 py-1.5 rounded-full bg-ink/80 backdrop-blur-sm text-cream text-[11px] font-medium shadow-md flex items-center gap-1.5">
+            <span>📷</span> Tap to change photo
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl bg-paper/95 backdrop-blur-sm text-[11px] font-semibold text-ink shadow-sm">
+            ${escapeHtml(d.spend)}
+          </div>
+          <input type="file" accept="image/*" class="hidden" id="itin-photo-input">
+        </label>
+        <div class="md:col-span-7 p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-1" data-edit-id="itin_d${day}_title">${escapeHtml(d.title)}</h3>
+            <p class="text-[11px] font-medium text-sage mb-4" data-edit-id="itin_d${day}_transit">🚇 ${escapeHtml(d.transit)}</p>
+            <div class="space-y-3">
+              ${d.stops.map(([time, desc], i) => `
+                <div class="flex gap-3 text-xs sm:text-[13px]">
+                  <span class="w-16 shrink-0 font-semibold text-terracotta" data-edit-id="itin_d${day}_t_${i}">${escapeHtml(time)}</span>
+                  <span class="text-ink/90 leading-snug" data-edit-id="itin_d${day}_d_${i}">${escapeHtml(desc)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const photoInput = card.querySelector('#itin-photo-input');
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        readOptimizedImage(file).then((dataUrl) => {
+          if (!state.itineraryImages) state.itineraryImages = {};
+          state.itineraryImages[day] = dataUrl;
+          saveState();
+          renderItineraryDay(day);
+          showToast(`Day ${day} photo updated!`);
+        }).catch((err) => showToast(err.message || 'Could not add photo.'));
+      });
+
+      applySavedTextEdits();
+    }
+
+    document.querySelectorAll('.itin-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const day = btn.dataset.day;
+        document.querySelectorAll('.itin-tab').forEach((b) => {
+          const active = b.dataset.day === day;
+          b.className = active
+            ? 'itin-tab px-4 py-2 rounded-full text-xs font-semibold bg-ink text-cream whitespace-nowrap transition'
+            : 'itin-tab px-4 py-2 rounded-full text-xs font-semibold bg-paper border border-borderwarm text-muted whitespace-nowrap transition hover:border-terracotta';
+        });
+        renderItineraryDay(day);
+      });
+    });
+
+    /* ============================================================
+       SLIDE 6: OOTD & SHOPPING LINK PLANNER
+       ============================================================ */
+    const dayLabels = {
+      1: 'Day 1 • Arrival & Ximending',
+      2: 'Day 2 • Qingtiangang + Beitou',
+      3: 'Day 3 • Shifen & Jiufen',
+      4: 'Day 4 • Yehliu + North Coast',
+      5: 'Day 5 • Sightseeing + Departure',
+    };
+
+    function renderOOTD() {
+      const grid = document.getElementById('ootd-grid');
+      grid.innerHTML = '';
+      for (let d = 1; d <= 5; d++) {
+        const entry = state.ootd[d] || { outfit: '', buy: '', note: '', status: 'Wishlist' };
+        const card = document.createElement('div');
+        card.className = 'journal-card bg-paper border border-borderwarm rounded-2xl p-4 flex flex-col gap-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-base font-semibold text-ink" data-edit-id="ootd_d${d}_title">${dayLabels[d]}</h3>
+            <select data-day="${d}" data-field="status"
+              class="ootd-input text-[11px] font-semibold px-2.5 py-1 rounded-full border border-borderwarm bg-cream text-ink focus:outline-none focus:ring-2 focus:ring-sage">
+              <option value="Wishlist" ${entry.status === 'Wishlist' ? 'selected' : ''}>Wishlist</option>
+              <option value="Saved" ${entry.status === 'Saved' ? 'selected' : ''}>Saved</option>
+              <option value="Bought" ${entry.status === 'Bought' ? 'selected' : ''}>Bought ✓</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Outfit Idea / Inspo Link</label>
+            <input type="url" data-day="${d}" data-field="outfit" value="${escapeAttr(entry.outfit)}"
+              placeholder="Paste TikTok / Pinterest / IG link..."
+              class="ootd-input w-full rounded-xl border border-borderwarm bg-cream px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Where to Buy Link</label>
+            <input type="url" data-day="${d}" data-field="buy" value="${escapeAttr(entry.buy)}"
+              placeholder="Paste Shopee / Shein / Uniqlo link..."
+              class="ootd-input w-full rounded-xl border border-borderwarm bg-cream px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Budget Note</label>
+            <input type="text" data-day="${d}" data-field="note" value="${escapeAttr(entry.note)}"
+              placeholder="e.g., Est. ₱450 top + ₱600 skirt"
+              class="ootd-input w-full rounded-xl border border-borderwarm bg-cream px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage">
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+
+      grid.querySelectorAll('.ootd-input').forEach((el) => {
+        el.addEventListener('input', () => {
+          const d = el.dataset.day;
+          const f = el.dataset.field;
+          state.ootd[d][f] = el.value;
+          saveState();
+        });
+        el.addEventListener('change', () => {
+          const d = el.dataset.day;
+          const f = el.dataset.field;
+          state.ootd[d][f] = el.value;
+          saveState();
+          showToast('OOTD saved!');
+        });
+      });
+    }
+
+    /* ============================================================
+       SLIDE 8: POLAROID PHOTO ALBUM (Tappable & Editable)
+       ============================================================ */
+    function renderPolaroids() {
+      const grid = document.getElementById('polaroid-grid');
+      grid.innerHTML = '';
+      state.polaroids.forEach((p, idx) => {
+        const frame = document.createElement('div');
+        frame.className = 'polaroid flex flex-col gap-2';
+        frame.style.transform = `rotate(${p.rot || '0deg'})`;
+        frame.innerHTML = `
+          <label role="button" aria-label="Tap to add or change scrapbook photo" class="photo-editable relative block aspect-[4/3] w-full rounded-sm overflow-hidden bg-cream border border-borderwarm/70 cursor-pointer group">
+            ${p.img
+              ? `<img src="${p.img}" alt="${escapeAttr(p.caption)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                 <div class="photo-badge absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-ink/80 backdrop-blur-sm text-cream text-[10px] font-medium shadow">
+                   Tap to change
+                 </div>`
+              : `<div class="w-full h-full flex flex-col items-center justify-center text-muted gap-1 p-3 text-center hover:bg-sage-soft/40 transition">
+                   <span class="text-2xl opacity-75">📷</span>
+                   <span class="text-[11px] font-medium">Tap to add photo</span>
+                 </div>`
+            }
+            <input type="file" accept="image/*" class="hidden" data-idx="${idx}">
+          </label>
+          <div class="px-1 flex flex-col gap-0.5">
+            <input type="text" value="${escapeAttr(p.caption)}" data-idx="${idx}" data-field="caption"
+              class="pol-meta font-hand text-xl sm:text-2xl text-ink bg-transparent border-b border-transparent focus:border-borderwarm focus:outline-none text-center w-full">
+            <input type="text" value="${escapeAttr(p.date)}" data-idx="${idx}" data-field="date"
+              placeholder="add date..."
+              class="pol-meta text-[11px] text-muted bg-transparent focus:outline-none text-center w-full">
+          </div>
+        `;
+
+        frame.querySelector('input[type="file"]').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          readOptimizedImage(file).then((dataUrl) => {
+            state.polaroids[idx].img = dataUrl;
+            saveState();
+            renderPolaroids();
+            showToast('Photo added to scrapbook!');
+          }).catch((err) => showToast(err.message || 'Could not add photo.'));
+        });
+
+        frame.querySelectorAll('.pol-meta').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            state.polaroids[idx][inp.dataset.field] = inp.value;
+            saveState();
+          });
+        });
+
+        grid.appendChild(frame);
+      });
+    }
+
+    /* ============================================================
+       SLIDE DECK NAVIGATION
+       ============================================================ */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsContainer = document.getElementById('dot-indicators');
+    const counterEl = document.getElementById('slide-counter');
+    const progressEl = document.getElementById('top-progress');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(i);
+        });
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function updateNavUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+      });
+
+      Array.from(dotsContainer.children).forEach((dot, idx) => {
+        dot.className = idx === currentSlide
+          ? 'w-5 h-2 rounded-full bg-terracotta transition-all'
+          : 'w-2 h-2 rounded-full bg-borderwarm hover:bg-sage transition-all';
+      });
+
+      counterEl.textContent = `${currentSlide + 1}/${TOTAL_SLIDES}`;
+      progressEl.style.width = `${((currentSlide + 1) / TOTAL_SLIDES) * 100}%`;
+      btnPrev.disabled = currentSlide === 0;
+      btnNext.disabled = currentSlide === TOTAL_SLIDES - 1;
+    }
+
+    function goToSlide(index) {
+      currentSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, Number(index) || 0));
+      updateNavUI();
+      const activeSlide = slides[currentSlide];
+      if (activeSlide) activeSlide.scrollTop = 0;
+    }
+    window.goToSlide = goToSlide;
+
+    buildDots();
+    btnPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+    btnNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement?.tagName;
+      const isEditing =
+        document.activeElement?.isContentEditable ||
+        activeTag === 'INPUT' ||
+        activeTag === 'TEXTAREA' ||
+        activeTag === 'SELECT';
+      if (isEditing) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        goToSlide(currentSlide - 1);
+      }
+    });
+
+    // Tap cover slide to advance
+    slides[0].addEventListener('click', (e) => {
+      if (isEditMode) return;
+      if (e.target.closest('.no-tap-nav, button, a, input, [contenteditable="true"]')) return;
+      goToSlide(1);
+    });
+
+    /* ============================================================
+       INLINE EDIT MODE + BACKUP (OFF BY DEFAULT)
+       ============================================================ */
+    function applySavedTextEdits() {
+      const els = document.querySelectorAll('[data-edit-id]');
+      els.forEach((el) => {
+        const id = el.dataset.editId;
+        if (!el.dataset.origHtml) {
+          el.dataset.origHtml = el.innerHTML;
+        }
+        if (state.textEdits && Object.prototype.hasOwnProperty.call(state.textEdits, id)) {
+          el.innerHTML = state.textEdits[id];
+        }
+        el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+        el.setAttribute('spellcheck', 'false');
+      });
+
+      document.querySelectorAll('.checklist-label').forEach((el) => {
+        el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+        el.setAttribute('spellcheck', 'false');
+      });
+    }
+
+    document.addEventListener('input', (e) => {
+      if (!isEditMode) return;
+      const target = e.target.closest('[data-edit-id]');
+      if (!target) return;
+      if (!state.textEdits) state.textEdits = {};
+      state.textEdits[target.dataset.editId] = target.innerHTML;
+      saveState();
+    });
+
+    const btnEditMode = document.getElementById('btn-edit-mode');
+    const btnResetText = document.getElementById('btn-reset-text');
+    const editDot = document.getElementById('edit-dot');
+    const editLabel = document.getElementById('edit-label');
+
+    btnEditMode.addEventListener('click', () => {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('edit-mode', isEditMode);
+      editLabel.textContent = isEditMode ? 'Edit Mode: ON' : 'Edit Mode: OFF';
+      editDot.className = isEditMode
+        ? 'w-2 h-2 rounded-full bg-terracotta animate-pulse'
+        : 'w-2 h-2 rounded-full bg-borderwarm';
+      btnResetText.classList.toggle('hidden', !isEditMode);
+      renderAllChecklists();
+      applySavedTextEdits();
+      showToast(isEditMode ? 'Edit Mode ON — tap text or checklists to edit!' : 'All changes saved!');
+    });
+
+    btnResetText.addEventListener('click', () => {
+      state.textEdits = {};
+      state.checklists = cloneObj(defaultState.checklists);
+      state.itineraryImages = {};
+      state.customBg = '';
+      saveState();
+      applyCustomBg();
+      document.querySelectorAll('[data-edit-id]').forEach((el) => {
+        if (el.dataset.origHtml) el.innerHTML = el.dataset.origHtml;
+      });
+      renderAllChecklists();
+      renderItineraryDay(currentItinDay);
+      showToast('Restored original default text.');
+    });
+
+    // Custom Background Upload & Persistence
+    function applyCustomBg() {
+      if (state.customBg) {
+        document.body.classList.add('custom-bg');
+        document.body.style.backgroundImage = `linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)), url("${state.customBg}")`;
+      } else {
+        document.body.classList.remove('custom-bg');
+        document.body.style.backgroundImage = '';
+      }
+    }
+
+    const inputCustomBg = document.getElementById('input-custom-bg');
+    if (inputCustomBg) {
+      inputCustomBg.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          state.customBg = String(ev.target?.result || '');
+          saveState();
+          applyCustomBg();
+          showToast('Background updated!');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+    }
+
+    // Export / Import JSON backup
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'taiwan-2027-cassie-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported!');
+      } catch (err) {
+        showToast('Could not export backup.');
+      }
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(String(ev.target?.result || '{}'));
+          state = {
+            ...cloneObj(defaultState),
+            ...imported,
+            checks: { ...(imported.checks || {}) },
+            checklists: {
+              ...cloneObj(defaultState.checklists),
+              ...(imported.checklists || {}),
+            },
+            itineraryImages: { ...(imported.itineraryImages || {}) },
+            customBg: typeof imported.customBg === 'string' ? imported.customBg : '',
+            textEdits: { ...(imported.textEdits || {}) },
+            ootd: { ...cloneObj(defaultState.ootd), ...(imported.ootd || {}) },
+            polaroids: normalizePolaroids(imported.polaroids),
+          };
+          saveState();
+          targetInput.value = state.iponTarget;
+          savedInput.value = state.iponSaved;
+          updateIponUI();
+          transitGoingInput.value = state.transitGoing;
+          transitReturnInput.value = state.transitReturn;
+          transitRoundtripInput.checked = !!state.transitRoundtrip;
+          updateTransitUI();
+          renderAllChecklists();
+          renderItineraryDay(currentItinDay);
+          renderOOTD();
+          renderPolaroids();
+          applyCustomBg();
+          applySavedTextEdits();
+          showToast('Backup imported!');
+        } catch (err) {
+          showToast('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    /* ============================================================
+       INITIALIZE APP
+       ============================================================ */
+    renderAllChecklists();
+    renderItineraryDay(1);
+    renderOOTD();
+    renderPolaroids();
+    applyCustomBg();
+    applySavedTextEdits();
+    goToSlide(0);
+  </script>
+</body>
+</html>
